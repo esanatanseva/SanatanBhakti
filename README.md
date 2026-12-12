@@ -10,7 +10,7 @@ Repository: https://github.com/esanatanseva/SanatanBhakti
 2. In GitHub, open **Settings → Pages**.
 3. Under **Build and deployment**, select **Deploy from a branch**.
 4. Select branch `main` and folder `/(root)`, then click **Save**.
-5. Wait for the deployment and open the URL shown in the Pages section. It will usually be `https://anandmohantiwary.github.io/SanatanBhakti/`.
+5. Wait for the deployment and open the URL shown in the Pages section. It will usually be `https://esanatanseva.github.io/SanatanBhakti/`.
 
 ## Included pages
 
