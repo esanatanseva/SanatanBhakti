@@ -2,7 +2,7 @@
 
 A responsive, static, bilingual-ready starter website for puja vidhi, samagri, mantras, bhajan/path resources, ceremony gallery, enquiries, and source references.
 
-Repository: https://github.com/anandmohantiwary/SanatanBhakti
+Repository: https://github.com/esanatanseva/SanatanBhakti
 
 ## Publish with GitHub Pages
 
