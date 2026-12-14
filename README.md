@@ -1,6 +1,6 @@
 # SanatanBhakti
 
-A responsive, static, bilingual-ready starter website for puja vidhi, samagri, mantras, bhajan/path resources, ceremony gallery, enquiries, and source references.
+A responsive, static, bilingual-ready starter website for puja vidhi, shlokas and mantras, bhajan/path resources, ceremony gallery, enquiries, and source references.
 
 Repository: https://github.com/esanatanseva/SanatanBhakti
 
@@ -16,7 +16,7 @@ Repository: https://github.com/esanatanseva/SanatanBhakti
 
 - `index.html` — home page
 - `puja/` — puja index, Satyanarayan Puja starter guide, and embedded Saral Rudri, Sundarkand, and Ram Navami Dhwaja Vidhi PDF viewers
-- `library/` — samagri and mantra reference index
+- `library/` — searchable master collection of shlokas and mantras
 - `bhajan/` — bhajan and path resources
 - `gallery/` — ceremony gallery placeholders
 - `enquiry/` — enquiry form that prepares an email draft in the visitor's mail app

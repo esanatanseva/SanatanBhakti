@@ -4,7 +4,7 @@
   const navItems = [
     ["Home", "index.html"],
     ["Puja Vidhi", "puja/index.html"],
-    ["Samagri & Mantras", "library/index.html"],
+    ["Shloka & Mantra", "library/index.html"],
     ["Bhajan", "bhajan/index.html"],
     ["Gallery", "gallery/index.html"],
     ["Enquiry", "enquiry/index.html"]
@@ -59,6 +59,26 @@
 
   function filterList(query) {
     const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    const deityGroups = document.querySelectorAll(".deity-accordion");
+    if (deityGroups.length) {
+      const entries = document.querySelectorAll(".text-accordion.searchable-item");
+      entries.forEach(item => {
+        const text = `${item.textContent} ${item.dataset.search || ""}`.toLocaleLowerCase();
+        item.hidden = !terms.every(term => text.includes(term));
+      });
+      deityGroups.forEach(group => {
+        const title = group.querySelector("summary");
+        const text = `${title ? title.textContent : ""} ${group.dataset.search || ""}`.toLocaleLowerCase();
+        const titleMatches = terms.every(term => text.includes(term));
+        const entryMatches = Array.from(group.querySelectorAll(".text-accordion.searchable-item")).some(item => !item.hidden);
+        group.hidden = terms.length > 0 && !titleMatches && !entryMatches;
+        if (terms.length && !group.hidden) group.open = true;
+      });
+      const empty = document.querySelector("[data-empty-state]");
+      if (empty) empty.hidden = terms.length === 0 || !Array.from(deityGroups).every(group => group.hidden);
+      return;
+    }
+
     let count = 0;
     document.querySelectorAll(".searchable-item").forEach(item => {
       const text = `${item.textContent} ${item.dataset.search || ""}`.toLocaleLowerCase();
