@@ -11,5 +11,8 @@ The following locally stored images are from Wikimedia Commons and are marked CC
 | `sitar.jpg` | [Sitar MET 259651](https://commons.wikimedia.org/wiki/File:Sitar_MET_259651.jpg) | Creator not specified in the Commons metadata; image record identifies the Metropolitan Museum of Art collection | CC0 |
 | `sanatanbhakti-banner.png` | Supplied by the site owner | User-provided image | License information not provided |
 | `PujaEnquiry Banner.png` | Supplied by the site owner | User-provided image | License information not provided |
+| `PujaVidhi.png` | Supplied by the site owner | User-provided image | License information not provided |
+| `BhajanBanner.png` | Supplied by the site owner | User-provided image | License information not provided |
+| `MatranShloka.png` | Supplied by the site owner | User-provided image | License information not provided |
 
 The Wikimedia Commons images are resized thumbnails (up to 1920 pixels wide) to keep page downloads smaller than the original files. The supplied banner is kept at its original resolution.

@@ -101,18 +101,84 @@ body {
   mask-image: linear-gradient(90deg, transparent, #000);
 }
 
-.page-puja,
 .page-guide {
   --page-hero-image: url("../images/kalash-puja.jpg");
 }
 
-.page-library,
+.page-puja .page-hero {
+  padding: clamp(16px, 2.4vw, 28px) 0;
+  background: #fffaf3;
+}
+
+.page-puja .page-hero::after {
+  display: none;
+}
+
+.page-puja .puja-vidhi-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.page-puja .puja-hero-intro {
+  max-width: 720px;
+  margin: 20px auto 0;
+  color: #6d5c50;
+  text-align: center;
+}
+
+.page-puja .search-form.puja-hero-search {
+  margin: 18px auto 0;
+  max-width: 560px;
+}
+
 .page-sources {
   --page-hero-image: url("../images/marigold-flowers.jpg");
 }
 
-.page-bhajan {
-  --page-hero-image: url("../images/sitar.jpg");
+.page-library .page-hero {
+  padding: clamp(16px, 2.4vw, 28px) 0;
+  background: #fffaf3;
+}
+
+.page-library .page-hero::after {
+  display: none;
+}
+
+.page-library .library-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.page-library .library-hero-intro {
+  max-width: 720px;
+  margin: 20px auto 0;
+  color: #6d5c50;
+  text-align: center;
+}
+
+.page-bhajan .page-hero.bhajan-hero {
+  padding: clamp(16px, 2.4vw, 28px) 0;
+  background: #fffaf3;
+}
+
+.page-bhajan .bhajan-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.page-bhajan .bhajan-hero-intro {
+  max-width: 720px;
+  margin: 20px auto 0;
+  color: #6d5c50;
+  text-align: center;
 }
 
 .page-gallery {
