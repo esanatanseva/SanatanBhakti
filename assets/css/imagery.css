@@ -119,8 +119,29 @@ body {
   --page-hero-image: url("../images/kalash-puja.jpg");
 }
 
-.page-enquiry {
-  --page-hero-image: url("../images/deepak.jpg");
+.page-enquiry .page-hero {
+  padding: clamp(16px, 2.4vw, 28px) 0;
+  background: #fffaf3;
+}
+
+.page-enquiry .page-hero::after {
+  display: none;
+}
+
+.page-enquiry .enquiry-banner-link {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.page-enquiry .enquiry-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.page-enquiry #enquiry-form {
+  scroll-margin-top: 100px;
 }
 
 .page-hero {
