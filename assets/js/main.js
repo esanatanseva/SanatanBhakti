@@ -96,6 +96,20 @@
     filterList(query);
   }
 
+  function openHashAccordion() {
+    if (!location.hash) return;
+    const target = document.querySelector(location.hash);
+    if (!target) return;
+    let parent = target.parentElement;
+    while (parent) {
+      if (parent.matches("details")) parent.open = true;
+      parent = parent.parentElement;
+    }
+    target.open = true;
+  }
+  openHashAccordion();
+  window.addEventListener("hashchange", openHashAccordion);
+
   const enquiry = document.querySelector("#enquiry-form");
   if (enquiry) enquiry.addEventListener("submit", event => {
     event.preventDefault();
