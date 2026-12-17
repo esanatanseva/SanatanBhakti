@@ -112,7 +112,69 @@
 
   const enquiry = document.querySelector("#enquiry-form");
   const enquiryStatus = document.querySelector("#form-status");
-  if (enquiry && enquiryStatus && new URLSearchParams(location.search).get("submitted") === "1") {
-    enquiryStatus.textContent = "Thank you! Your enquiry has been sent. We will be in touch soon.";
+  if (enquiry && enquiryStatus) {
+    enquiryStatus.hidden = true;
+    enquiryStatus.tabIndex = -1;
+
+    const showEnquiryStatus = (message, state) => {
+      enquiryStatus.textContent = message;
+      enquiryStatus.hidden = false;
+      enquiryStatus.classList.remove("form-status-success", "form-status-error");
+      enquiryStatus.classList.add(`form-status-${state}`);
+      enquiryStatus.focus({ preventScroll: true });
+      enquiryStatus.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center"
+      });
+    };
+
+    if (new URLSearchParams(location.search).get("submitted") === "1") {
+      showEnquiryStatus("Your enquiry has been submitted successfully. The SanatanBhakti Team will get back to you soon.", "success");
+    }
+
+    enquiry.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!enquiry.reportValidity()) return;
+
+      const submitButton = enquiry.querySelector('button[type="submit"]');
+      const originalButtonText = submitButton ? submitButton.textContent : "";
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+      }
+
+      const formData = new FormData(enquiry);
+      formData.delete("redirect");
+      const payload = {};
+      for (const [key, value] of formData.entries()) payload[key] = value;
+
+      try {
+        const response = await fetch(enquiry.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          console.error("Web3Forms submission failed:", result);
+          showEnquiryStatus("We couldn't send your enquiry. Please try again or email esanatanseva@gmail.com.", "error");
+          return;
+        }
+
+        enquiry.reset();
+        showEnquiryStatus("Your enquiry has been submitted successfully. The SanatanBhakti Team will get back to you soon.", "success");
+      } catch (error) {
+        console.error("Web3Forms request failed:", error);
+        showEnquiryStatus("We couldn't send your enquiry. Please try again or email esanatanseva@gmail.com.", "error");
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = originalButtonText;
+        }
+      }
+    });
   }
 })();
