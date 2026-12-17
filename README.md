@@ -19,16 +19,16 @@ Repository: https://github.com/esanatanseva/SanatanBhakti
 - `library/` — searchable master collection of shlokas and mantras
 - `bhajan/` — bhajan and path resources
 - `gallery/` — ceremony gallery placeholders
-- `enquiry/` — enquiry form that prepares an email draft in the visitor's mail app
+- `enquiry/` — static puja enquiry form submitted through Web3Forms
 - `sources/` — editorial/source-reference policy
 
 ## Content accuracy
 
 This is a starter package. Ritual content must be checked against named texts or published paddhatis and, where appropriate, reviewed by a qualified practitioner. The current pages intentionally distinguish starter content from verified ritual guidance. Do not present an item as universally authoritative when regional or sampradaya practices differ.
 
-## Enquiry form limitation
+## Enquiry form
 
-The static enquiry form opens a prefilled email draft; it does not submit data to a server or store visitor details.
+The enquiry form submits to Web3Forms, which emails submissions to the recipient configured for the access key. The access key is included in the public page source by design. Form submissions are processed by Web3Forms; this site does not provide its own backend.
 
 ## Images
 

@@ -111,30 +111,8 @@
   window.addEventListener("hashchange", openHashAccordion);
 
   const enquiry = document.querySelector("#enquiry-form");
-  if (enquiry) enquiry.addEventListener("submit", event => {
-    event.preventDefault();
-    if (!enquiry.reportValidity()) return;
-    const data = new FormData(enquiry);
-    const subject = `Puja enquiry: ${data.get("puja")}`;
-    const body = [
-      "Namaste,",
-      "",
-      "I would like to enquire about a puja / ceremony.",
-      "",
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Puja / ceremony: ${data.get("puja")}`,
-      `Preferred date: ${data.get("date") || "Not specified"}`,
-      `City / locality: ${data.get("location") || "Not specified"}`,
-      "",
-      "Message:",
-      data.get("message") || "No additional message",
-      "",
-      "Thank you."
-    ].join("\n");
-    const mailto = `mailto:sanatanbhakti.purohit@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    const status = document.querySelector("#form-status");
-    status.textContent = "Opening your email app with a prepared draft. Please review and send it there.";
-    location.href = mailto;
-  });
+  const enquiryStatus = document.querySelector("#form-status");
+  if (enquiry && enquiryStatus && new URLSearchParams(location.search).get("submitted") === "1") {
+    enquiryStatus.textContent = "Thank you! Your enquiry has been sent. We will be in touch soon.";
+  }
 })();
